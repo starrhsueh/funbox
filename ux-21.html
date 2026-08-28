@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>FUNBOX UX-21｜8/29 抽選快捷頁</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;background:#f4f5f7;color:#111}
+.wrap{max-width:780px;margin:auto;padding:14px 12px 60px}
+.hero{background:#111;color:#fff;border-radius:22px;padding:20px;margin-bottom:14px}
+h1{font-size:25px;margin:0 0 6px}
+.sub{opacity:.78;line-height:1.5;font-size:14px}
+.summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{background:#2b2b2b;padding:7px 10px;border-radius:999px;font-size:13px}
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(244,245,247,.96);backdrop-filter:blur(8px);padding:8px 0 10px}
+.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px}
+.filter{border:0;border-radius:999px;padding:10px 13px;background:#fff;font-weight:700;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.filter.active{background:#111;color:#fff}
+.search{width:100%;border:0;background:white;border-radius:14px;padding:13px 14px;font-size:16px;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.card{background:#fff;border-radius:17px;padding:15px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card.done{opacity:.48}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.store{font-size:17px;font-weight:800;line-height:1.35}
+.region{font-size:13px;color:#777;margin-top:3px}
+.time{font-size:13px;font-weight:800;padding:7px 9px;border-radius:10px;background:#eef1f5;white-space:nowrap}
+.time.unknown{background:#fff0c2;color:#745600}
+.actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:13px}
+.go{display:flex;justify-content:center;align-items:center;text-decoration:none;background:#06c755;color:white;border-radius:13px;padding:13px;font-weight:900;font-size:16px}
+.donebtn{border:0;border-radius:13px;padding:0 14px;font-weight:800;background:#eceff3}
+.note{margin-top:18px;background:#fff7d6;border-radius:14px;padding:14px;line-height:1.55;font-size:13px;color:#654f00}
+.footer{margin-top:18px;text-align:center;font-size:12px;color:#888}
+.source{color:inherit}
+.empty{text-align:center;padding:35px 10px;color:#777;display:none}
+@media (prefers-color-scheme: dark){
+ body{background:#0e0f11;color:#f6f6f6}
+ .toolbar{background:rgba(14,15,17,.95)}
+ .filter,.search,.card{background:#1b1d20;color:#fff}
+ .filter.active{background:#fff;color:#111}
+ .region{color:#aaa}
+ .time{background:#2c3035}
+ .donebtn{background:#2c3035;color:#fff}
+ .note{background:#332b0d;color:#ffe89a}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>UX-21 抽選快捷頁</h1>
+    <div class="sub">2026/08/29｜FUNBOX／來玩聚<br>共 26 間。按「直接抽選」即可前往各店 LINE 抽選頁。</div>
+    <div class="summary">
+      <span class="pill">10:00 × 3</span>
+      <span class="pill">10:30 × 3</span>
+      <span class="pill">11:00 × 18</span>
+      <span class="pill">未另註明 × 2</span>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter active" data-filter="全部">全部 26</button>
+      <button class="filter" data-filter="10:00">10:00</button>
+      <button class="filter" data-filter="10:30">10:30</button>
+      <button class="filter" data-filter="11:00">11:00</button>
+      <button class="filter" data-filter="未另註明">未標時間</button>
+      <button class="filter" data-filter="未抽">只看未抽</button>
+    </div>
+    <input class="search" id="search" placeholder="搜尋縣市或門市，例如：桃園、高雄">
+  </div>
+
+  <div id="list"></div>
+  <div class="empty" id="empty">沒有符合條件的門市</div>
+
+  <div class="note">
+    「未另註明」表示原始整理頁有 UX-21 抽選連結，但商品旁沒有另外寫「8/29 XX:XX 才開始」。
+    美麗華的門市抽選區間標示為 8/28～8/29；LaLaport 南港則標示 8/28 11:00～8/29 21:00。
+    建議點入抽選頁後仍以 LINE 畫面顯示為準。
+  </div>
+  <div class="footer">
+    資料來源：<a class="source" href="https://uxux11.github.io/funbox-line/" target="_blank">uxux11.github.io/funbox-line</a><br>
+    「已抽」狀態只會存在你目前這個瀏覽器裝置的 localStorage。
+  </div>
+</div>
+
+<script>
+const stores = [{"region": "台北市", "store": "Fun box 忠孝SOGO", "time": "11:00", "url": "https://lin.ee/QsQzRTL"}, {"region": "台北市", "store": "Funbox 南港潤泰", "time": "11:00", "url": "https://lin.ee/zGviPVx"}, {"region": "台北市", "store": "Funbox 美麗華", "time": "未另註明", "url": "https://lin.ee/Suuh0WP"}, {"region": "台北市", "store": "Funbox LaLaport南港", "time": "未另註明", "url": "https://lin.ee/wxDyuiT"}, {"region": "桃園市", "store": "Funbox 桃園站前三越", "time": "11:00", "url": "https://lin.ee/Q5emiZW"}, {"region": "新竹市", "store": "Funbox 新竹遠東店", "time": "11:00", "url": "https://lin.ee/9cp66iv"}, {"region": "新竹縣", "store": "Funbox 竹北遠東店", "time": "11:00", "url": "https://lin.ee/nhfKgsb"}, {"region": "台中市", "store": "Funbox 台中港三井", "time": "10:30", "url": "https://lin.ee/6Z90yyL"}, {"region": "台中市", "store": "Funbox 台中中友店", "time": "11:00", "url": "https://lin.ee/rJR0bl3"}, {"region": "彰化縣", "store": "來玩聚－彰化店", "time": "10:00", "url": "https://lin.ee/YWrYdQS"}, {"region": "彰化縣", "store": "來玩聚－員林店", "time": "10:00", "url": "https://lin.ee/uhqJxde"}, {"region": "雲林縣", "store": "來玩聚斗六店", "time": "10:00", "url": "https://lin.ee/pL9P2eR"}, {"region": "嘉義市", "store": "Funbox 嘉義三越店", "time": "11:00", "url": "https://lin.ee/yWPMJND"}, {"region": "台南市", "store": "Funbox 台南新天地", "time": "11:00", "url": "https://lin.ee/uP2vgL3"}, {"region": "高雄市", "store": "Funbox 高雄大立店", "time": "11:00", "url": "https://lin.ee/WRr2UiX"}, {"region": "高雄市", "store": "Funbox 夢時代店", "time": "10:30", "url": "https://lin.ee/8XmzPmr"}, {"region": "高雄市", "store": "Funbox 漢神巨蛋店", "time": "11:00", "url": "https://lin.ee/oMumz50"}, {"region": "高雄市", "store": "Funbox 高雄SOGO店", "time": "11:00", "url": "https://lin.ee/O5iJ3Vk"}, {"region": "高雄市", "store": "Funbox 大魯閣新光", "time": "10:30", "url": "https://lin.ee/Sq4x9dT"}, {"region": "高雄市", "store": "Funbox 高雄漢神店", "time": "11:00", "url": "https://lin.ee/tC9NrYY"}, {"region": "高雄市", "store": "Funbox 高雄大遠百店", "time": "11:00", "url": "https://lin.ee/7wPAWOB"}, {"region": "屏東縣", "store": "Funbox 屏東太平洋", "time": "11:00", "url": "https://lin.ee/5qj2AqU"}, {"region": "屏東縣", "store": "Funbox 屏東環球店", "time": "11:00", "url": "https://lin.ee/ZWtNhpn"}, {"region": "宜蘭縣", "store": "Funbox 宜蘭新月店", "time": "11:00", "url": "https://lin.ee/RJDBg0h"}, {"region": "花蓮縣", "store": "Funbox 花蓮店", "time": "11:00", "url": "https://liff.line.me/1654883387-DxN9w07M/c/01M1425CMVWXC99AC8ZFBYGJDQ?q=timeline_post"}, {"region": "台東縣", "store": "Funbox 台東秀泰店", "time": "11:00", "url": "https://lin.ee/T8gcAp5"}];
+let activeFilter = "全部";
+
+function keyFor(s) {
+  return "ux21_done_" + s.store;
+}
+function isDone(s) {
+  return localStorage.getItem(keyFor(s)) === "1";
+}
+function toggleDone(s) {
+  if (isDone(s)) localStorage.removeItem(keyFor(s));
+  else localStorage.setItem(keyFor(s), "1");
+  render();
+}
+
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  const filtered = stores.filter(s => {
+    const textOk = !q || (s.store + " " + s.region).toLowerCase().includes(q);
+    let filterOk = true;
+    if (activeFilter === "未抽") filterOk = !isDone(s);
+    else if (activeFilter !== "全部") filterOk = s.time === activeFilter;
+    return textOk && filterOk;
+  }).sort((a,b) => {
+    const order = {"10:00":1,"10:30":2,"11:00":3,"未另註明":4};
+    return order[a.time]-order[b.time] || a.region.localeCompare(b.region,"zh-Hant");
+  });
+
+  document.getElementById("empty").style.display = filtered.length ? "none" : "block";
+
+  filtered.forEach(s => {
+    const card = document.createElement("div");
+    card.className = "card" + (isDone(s) ? " done" : "");
+    card.innerHTML = `
+      <div class="top">
+        <div>
+          <div class="store">${s.store}</div>
+          <div class="region">${s.region}・UX-21 惡魔冥界改造組</div>
+        </div>
+        <div class="time ${s.time==="未另註明" ? "unknown":""}">
+          ${s.time==="未另註明" ? "未標時間" : "8/29 "+s.time}
+        </div>
+      </div>
+      <div class="actions">
+        <a class="go" href="${s.url}" target="_blank" rel="noopener">LINE 直接抽選</a>
+        <button class="donebtn">${isDone(s) ? "取消已抽" : "標記已抽"}</button>
+      </div>`;
+    card.querySelector(".donebtn").addEventListener("click", () => toggleDone(s));
+    list.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+document.getElementById("search").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
